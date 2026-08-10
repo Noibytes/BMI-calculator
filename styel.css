@@ -1,0 +1,900 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.78)
+        ),
+        url("gym-background.png");
+
+    background-size: cover;
+    background-position: center;
+
+    z-index: -2;
+
+    animation: backgroundZoom 15s ease-in-out infinite alternate;
+}
+
+
+/* Dark overlay */
+
+.background::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 174, 255, 0.15),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 60%,
+            rgba(255, 0, 180, 0.15),
+            transparent 35%
+        );
+}
+
+
+@keyframes backgroundZoom {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+
+    margin: auto;
+
+    padding: 35px 0;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    text-align: center;
+
+    margin-bottom: 35px;
+
+    animation: fadeDown 1s ease;
+}
+
+
+.heartbeat {
+    color: #00eaff;
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 20px #ff00c8;
+}
+
+
+header h1 {
+    font-size: clamp(40px, 6vw, 72px);
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00eaff,
+            #9b5cff,
+            #ff4fc3
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    text-shadow:
+        0 0 30px rgba(0, 225, 255, 0.2);
+}
+
+
+header h1 span {
+    color: #00eaff;
+}
+
+
+header p {
+    margin-top: 5px;
+
+    font-size: 18px;
+
+    color: #ddd;
+}
+
+
+/* =========================
+   CALCULATOR
+========================= */
+
+.calculator {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    background: rgba(5, 5, 10, 0.72);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 40px rgba(0, 0, 0, 0.7),
+        0 0 30px rgba(130, 0, 255, 0.12);
+
+    animation: fadeUp 1s ease;
+}
+
+
+/* =========================
+   LEFT / RIGHT
+========================= */
+
+.details,
+.result {
+    padding: 40px;
+}
+
+
+.details {
+    border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+
+.details h2 {
+    color: #00c8ff;
+}
+
+
+.result h2 {
+    color: #ff45c8;
+}
+
+
+h2 {
+    font-size: 22px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   LABELS
+========================= */
+
+label {
+    display: block;
+
+    margin-top: 20px;
+    margin-bottom: 8px;
+
+    font-size: 15px;
+}
+
+
+/* =========================
+   GENDER
+========================= */
+
+.gender {
+    display: flex;
+
+    gap: 15px;
+}
+
+
+.gender-btn {
+    flex: 1;
+
+    padding: 13px;
+
+    border-radius: 8px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    background: rgba(0,0,0,0.55);
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.gender-btn:hover {
+    transform: translateY(-3px);
+}
+
+
+.gender-btn.active {
+    background:
+        linear-gradient(
+            90deg,
+            #00bfff,
+            #8d45ff
+        );
+
+    box-shadow:
+        0 0 20px rgba(0, 191, 255, 0.4);
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+.input-box {
+    display: flex;
+
+    align-items: center;
+
+    background: rgba(0,0,0,0.65);
+
+    border: 1px solid rgba(0, 190, 255, 0.4);
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    transition: 0.3s;
+}
+
+
+.input-box:focus-within {
+    border-color: #00eaff;
+
+    box-shadow:
+        0 0 15px rgba(0, 234, 255, 0.3);
+}
+
+
+.input-box input {
+    width: 100%;
+
+    padding: 14px;
+
+    background: transparent;
+
+    border: none;
+
+    outline: none;
+
+    color: white;
+
+    font-size: 16px;
+}
+
+
+.input-box span {
+    padding-right: 15px;
+
+    color: #bbb;
+}
+
+
+/* =========================
+   RANGE
+========================= */
+
+input[type="range"] {
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    appearance: none;
+
+    height: 6px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00eaff,
+            #ff45c8
+        );
+
+    outline: none;
+}
+
+
+input[type="range"]::-webkit-slider-thumb {
+
+    appearance: none;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 10px #fff;
+}
+
+
+/* =========================
+   CALCULATE BUTTON
+========================= */
+
+.calculate {
+
+    width: 100%;
+
+    margin-top: 35px;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00c8ff,
+            #8b4dff,
+            #ff4fb3
+        );
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.4s;
+}
+
+
+.calculate span {
+    margin-left: 20px;
+
+    font-size: 22px;
+}
+
+
+.calculate:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 10px 30px rgba(255, 0, 200, 0.35);
+}
+
+
+/* =========================
+   BMI CIRCLE
+========================= */
+
+.bmi-circle {
+
+    width: 260px;
+    height: 260px;
+
+    margin: 20px auto 30px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        conic-gradient(
+            #00d9ff 0deg,
+            #00d9ff 100deg,
+            #00ff73 160deg,
+            #ffe600 230deg,
+            #ff3b6b 300deg,
+            #ff3b6b 360deg
+        );
+
+    position: relative;
+
+    animation: circleAppear 1s ease;
+}
+
+
+.bmi-circle::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    background: #080910;
+
+    border-radius: 50%;
+}
+
+
+.circle-content {
+
+    position: relative;
+
+    text-align: center;
+}
+
+
+.circle-content small {
+    display: block;
+
+    color: #ddd;
+
+    margin-bottom: 5px;
+}
+
+
+.circle-content strong {
+
+    display: block;
+
+    font-size: 55px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00eaff,
+            #00ff73
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+
+#bmiStatus {
+
+    color: #00ff73;
+
+    font-size: 18px;
+
+    font-weight: 600;
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    border: 1px solid rgba(0,255,150,0.3);
+
+    background: rgba(0,255,150,0.05);
+
+    border-radius: 10px;
+
+    margin-bottom: 25px;
+}
+
+
+.message span {
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: rgba(0,255,150,0.15);
+
+    color: #00ff88;
+
+    font-size: 25px;
+}
+
+
+.message p {
+    font-size: 13px;
+    color: #ddd;
+}
+
+
+/* =========================
+   CATEGORY
+========================= */
+
+.result h3 {
+
+    color: #b45cff;
+
+    margin-bottom: 10px;
+}
+
+
+.category > div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    transition: 0.3s;
+}
+
+
+.category > div:hover {
+
+    background: rgba(255,255,255,0.05);
+
+    transform: translateX(5px);
+}
+
+
+.category b {
+
+    margin-left: auto;
+
+    font-weight: 400;
+}
+
+
+.dot {
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+}
+
+
+.blue {
+    background: #00c8ff;
+}
+
+.green {
+    background: #00ff73;
+}
+
+.yellow {
+    background: #ffe000;
+}
+
+.red {
+    background: #ff405c;
+}
+
+
+.category .normal {
+
+    background: rgba(0,255,120,0.08);
+
+    color: #00ff73;
+
+    border-radius: 7px;
+}
+
+
+/* =========================
+   FACTS
+========================= */
+
+.facts {
+
+    margin-top: 30px;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    background: rgba(5,5,10,0.75);
+
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    animation: fadeUp 1.3s ease;
+}
+
+
+.facts h2 {
+
+    color: #b94cff;
+
+    margin-bottom: 20px;
+}
+
+
+.fact-container {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+
+.fact {
+
+    padding: 20px 10px;
+
+    text-align: center;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.04);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    transition: 0.4s;
+}
+
+
+.fact:hover {
+
+    transform:
+        translateY(-8px)
+        scale(1.02);
+
+    background:
+        rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.3);
+}
+
+
+.icon {
+
+    width: 55px;
+    height: 55px;
+
+    margin: auto auto 15px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    font-size: 28px;
+}
+
+
+.green-icon {
+    background: rgba(0,255,100,0.15);
+    color: #00ff88;
+}
+
+.blue-icon {
+    background: rgba(0,180,255,0.15);
+    color: #00c8ff;
+}
+
+.pink-icon {
+    background: rgba(255,0,180,0.15);
+    color: #ff45c8;
+}
+
+.yellow-icon {
+    background: rgba(255,200,0,0.15);
+    color: #ffd000;
+}
+
+
+.fact p {
+
+    color: #ddd;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #bbb;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes circleAppear {
+
+    from {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 850px) {
+
+    .calculator {
+
+        grid-template-columns: 1fr;
+    }
+
+    .details {
+
+        border-right: none;
+
+        border-bottom:
+            1px solid rgba(255,255,255,0.15);
+    }
+
+    .fact-container {
+
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .container {
+
+        width: 94%;
+    }
+
+    .details,
+    .result {
+
+        padding: 25px 20px;
+    }
+
+    .bmi-circle {
+
+        width: 220px;
+        height: 220px;
+    }
+
+    .bmi-circle::before {
+
+        width: 185px;
+        height: 185px;
+    }
+
+    .circle-content strong {
+
+        font-size: 45px;
+    }
+
+    .fact-container {
+
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+
+        font-size: 38px;
+    }
+}

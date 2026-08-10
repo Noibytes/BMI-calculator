@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BMI Calculator</title>
+
+    <link rel="stylesheet" href="./styel.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <main class="container">
+
+        <!-- HEADER -->
+        <header>
+            <div class="heartbeat">
+                ──╱╲──♡──╱╲──
+            </div>
+
+            <h1>
+                <span>BMI</span> CALCULATOR
+            </h1>
+
+            <p>✦ Know Your Body. Live a Better Life. ✦</p>
+        </header>
+
+
+        <!-- MAIN CALCULATOR -->
+        <section class="calculator">
+
+            <!-- LEFT SIDE -->
+            <div class="details">
+
+                <h2>♙ YOUR DETAILS</h2>
+
+                <!-- Gender -->
+                <label>Gender</label>
+
+                <div class="gender">
+                    <button id="maleBtn" class="gender-btn active">
+                        ♂ Male
+                    </button>
+
+                    <button id="femaleBtn" class="gender-btn">
+                        ♀ Female
+                    </button>
+                </div>
+
+
+                <!-- Age -->
+                <label for="age">▣ Age</label>
+
+                <div class="input-box">
+                    <input type="number" id="age" value="25" min="1" max="120">
+                    <span>years</span>
+                </div>
+
+
+                <!-- Height -->
+                <label for="height">⚖ Height</label>
+
+                <div class="input-box">
+                    <input type="number" id="height" value="175" min="50" max="250">
+                    <span>cm</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="heightRange"
+                    min="50"
+                    max="250"
+                    value="175"
+                >
+
+
+                <!-- Weight -->
+                <label for="weight">▣ Weight</label>
+
+                <div class="input-box">
+                    <input type="number" id="weight" value="70" min="10" max="300">
+                    <span>kg</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="weightRange"
+                    min="10"
+                    max="300"
+                    value="70"
+                >
+
+
+                <!-- Calculate -->
+                <button class="calculate" onclick="calculateBMI()">
+                    CALCULATE BMI
+                    <span>→</span>
+                </button>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+            <div class="result">
+
+                <h2>▥ YOUR RESULT</h2>
+
+                <!-- BMI Circle -->
+                <div class="bmi-circle">
+
+                    <div class="circle-content">
+
+                        <small>YOUR BMI</small>
+
+                        <strong id="bmiValue">
+                            22.9
+                        </strong>
+
+                        <div id="bmiStatus">
+                            Normal 😊
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Message -->
+                <div class="message" id="message">
+                    <span>✓</span>
+
+                    <p>
+                        Great! You have a normal body weight.
+                        <br>
+                        Keep maintaining a healthy lifestyle.
+                    </p>
+                </div>
+
+
+                <!-- Categories -->
+                <h3>BMI CATEGORY</h3>
+
+                <div class="category">
+
+                    <div>
+                        <span class="dot blue"></span>
+                        <span>Underweight</span>
+                        <b>&lt; 18.5</b>
+                    </div>
+
+                    <div class="normal">
+                        <span class="dot green"></span>
+                        <span>Normal weight</span>
+                        <b>18.5 - 24.9</b>
+                    </div>
+
+                    <div>
+                        <span class="dot yellow"></span>
+                        <span>Overweight</span>
+                        <b>25 - 29.9</b>
+                    </div>
+
+                    <div>
+                        <span class="dot red"></span>
+                        <span>Obesity</span>
+                        <b>≥ 30</b>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DID YOU KNOW -->
+        <section class="facts">
+
+            <h2>♧ DID YOU KNOW?</h2>
+
+            <div class="fact-container">
+
+                <div class="fact">
+                    <div class="icon green-icon">♡</div>
+                    <p>
+                        A healthy BMI reduces
+                        the risk of heart disease.
+                    </p>
+                </div>
+
+                <div class="fact">
+                    <div class="icon blue-icon">♧</div>
+                    <p>
+                        Maintain your BMI
+                        through regular exercise.
+                    </p>
+                </div>
+
+                <div class="fact">
+                    <div class="icon pink-icon">♡</div>
+                    <p>
+                        Eat a balanced diet rich
+                        in nutrients.
+                    </p>
+                </div>
+
+                <div class="fact">
+                    <div class="icon yellow-icon">☾</div>
+                    <p>
+                        Good sleep and less stress
+                        also help in BMI control.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 BMI Calculator | All Rights Reserved ♡
+        </footer>
+
+    </main>
+
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
